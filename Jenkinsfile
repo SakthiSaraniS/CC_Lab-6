@@ -16,8 +16,12 @@ pipeline {
             steps {
                 sh '''
                 docker rm -f backend1 backend2 || true
+
                 docker run -d --name backend1 backend-app
+                sleep 2
+
                 docker run -d --name backend2 backend-app
+                sleep 2
                 '''
             }
         }
@@ -27,7 +31,9 @@ pipeline {
                 sh '''
                 docker rm -f nginx-lb || true
                 docker rmi -f custom-nginx || true
+
                 docker build -t custom-nginx nginx
+
                 docker run -d -p 80:80 \
                 --name nginx-lb \
                 --link backend1 \
